@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Shelf</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Graduate reading queue</p>
+        <h1>Research Shelf</h1>
+        <p class="lede">Prioritize what to read next, inspect why it matters, and keep review actions visible.</p>
+      </div>
+      <button class="reset-button" id="resetFilters" type="button">Reset shelf</button>
+    </header>
+
+    <main class="app-shell" id="main">
+      <aside class="control-panel" aria-labelledby="filters-heading">
+        <section class="search-region" aria-labelledby="search-heading">
+          <h2 id="search-heading">Search</h2>
+          <label for="searchInput">Title or notes</label>
+          <input id="searchInput" type="search" placeholder="Try: infrastructures, publics, method" autocomplete="off">
+        </section>
+
+        <section class="filters-region" aria-labelledby="filters-heading">
+          <h2 id="filters-heading">Filters</h2>
+          <div class="field-group">
+            <label for="topicFilter">Topic</label>
+            <select id="topicFilter"></select>
+          </div>
+          <div class="field-group">
+            <label for="sourceFilter">Source type</label>
+            <select id="sourceFilter"></select>
+          </div>
+          <div class="field-group">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter"></select>
+          </div>
+          <div class="field-group">
+            <label for="timeFilter">Reading time</label>
+            <select id="timeFilter"></select>
+          </div>
+        </section>
+      </aside>
+
+      <section class="list-panel" aria-labelledby="list-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Priority reading list</p>
+            <h2 id="list-heading">Today's shelf</h2>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No readings match these filters</h3>
+          <p>Clear the search or reset the shelf to return to the full research queue.</p>
+          <button class="secondary-button" id="emptyReset" type="button">Reset filters</button>
+        </div>
+        <ol class="reading-list" id="readingList" aria-label="Filtered priority readings"></ol>
+      </section>
+
+      <aside class="detail-panel" id="detailPanel" aria-labelledby="detail-heading">
+        <p class="eyebrow">Detail panel</p>
+        <h2 id="detail-heading">Select a reading</h2>
+        <div id="detailContent" class="detail-content" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
